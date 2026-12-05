@@ -26,6 +26,10 @@ docker run -d \
 
 Alternativ mit Env-Datei: `docker run --env-file .env -p 3000:3000 janine65/keller-backend`
 
+Das Alpine-basierte Image läuft als unprivilegierter Benutzer und prüft seine Erreichbarkeit
+über `/about`. Der Healthcheck prüft nicht die Datenbankverbindung. `pip` wird
+nach der Installation der Abhängigkeiten aus dem Laufzeit-Image entfernt.
+
 ## Umgebungsvariablen
 
 | Variable | Beschreibung | Default |

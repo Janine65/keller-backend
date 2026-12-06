@@ -9,7 +9,7 @@ load_dotenv()
 APP_INFO = {
     "name": "keller-backend",
     "displayName": "Keller Organisator - Backend",
-    "version": "2.0.7",
+    "version": "2.1.1",
     "description": "Python + FastAPI + SQLAlchemy + Postgres API Server",
     "author": {"name": "Janine Franken", "email": "janine@olconet.com"},
     "license": "ISC",
@@ -29,11 +29,9 @@ class Settings:
         if not self.secret_key:
             self.secret_key = "Keller Organisator"
         # kommasepariert; capacitor://localhost für die native iPhone-App
-        self.origins = [
-            o.strip()
-            for o in os.getenv("ORIGIN", "http://localhost:4200").split(",")
-            if o.strip()
-        ] + ["capacitor://localhost"]
+        self.origins = [o.strip() for o in os.getenv("ORIGIN", "http://localhost:4200").split(",") if o.strip()] + [
+            "capacitor://localhost"
+        ]
         self.credentials = os.getenv("CREDENTIALS", "true").lower() == "true"
 
         self.db_user = os.getenv("DB_USER", "postgres")
@@ -50,8 +48,7 @@ class Settings:
     @property
     def database_url(self) -> str:
         return (
-            f"postgresql+psycopg2://{self.db_user}:{self.db_password}"
-            f"@{self.db_host}:{self.db_port}/{self.db_database}"
+            f"postgresql+psycopg2://{self.db_user}:{self.db_password}@{self.db_host}:{self.db_port}/{self.db_database}"
         )
 
 

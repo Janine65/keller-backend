@@ -2,6 +2,8 @@
 
 FastAPI-Backend des Keller Organisators. Stellt die REST-API (JWT/Cookie-Auth) für das Frontend bereit und nutzt eine PostgreSQL-Datenbank.
 
+Laufzeit: Python 3.15.2 auf Debian Trixie Slim, FastAPI 0.165.2 und SQLAlchemy 2.1.10.
+
 ## Image
 
 ```bash

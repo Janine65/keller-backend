@@ -4,8 +4,14 @@ FastAPI-Port des TypeScript/Express-Backends. Die Anmeldung verwendet Turnstile 
 
 ## Setup
 
+Python >=3.15 ist erforderlich; validiert wird Python 3.15.2, auch als
+Debian-Trixie-Slim-Docker-Laufzeit. FastAPI 0.165.2, Uvicorn 0.55.0,
+SQLAlchemy 2.1.10 und gemeinsame Abhängigkeiten sind mit AMC angeglichen.
+Cryptography 50.0.2 bleibt mit der von AMC verwendeten FastAPI-Mail-Version kompatibel.
+Bestehende Umgebungen mit älterem Python müssen neu erstellt werden.
+
 ```bash
-python3 -m venv .venv
+python3.15 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env   # Werte anpassen
@@ -23,8 +29,11 @@ Swagger-UI: http://localhost:3000/api-docs
 
 ```bash
 pip install -r requirements-dev.txt
-python -m unittest discover -s tests -v
+NODE_ENV=development python -m unittest discover -s tests -v
 ```
+
+Die Refresh-Tests verwenden Entwicklungstokens; die MFA-Tests setzen ihren
+Produktionsmodus selbst und prüfen weiterhin die verpflichtende Zwei-Faktor-Anmeldung.
 
 ## Anmeldung mit Zwei-Faktor-Authentifizierung
 

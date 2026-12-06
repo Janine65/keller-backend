@@ -43,8 +43,9 @@ erreichbare E-Mail-Adresse pro Konto erforderlich.
 `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`.
 Den Schlüssel separat und sicher sichern. Bei Verlust sind gespeicherte
 Authenticator-Geheimnisse nicht mehr nutzbar. Nach Bestätigung per E-Mail
-wird der Schlüssel manuell in der Authenticator-App eingerichtet. Die einmalig
-angezeigten Wiederherstellungscodes sicher aufbewahren.
+wird die Authenticator-App per QR-Code oder manuellem Schlüssel eingerichtet.
+Der QR-Code wird lokal im Browser erzeugt, ohne externen Dienst.
+Die einmalig angezeigten Wiederherstellungscodes sicher aufbewahren.
 
 Nur bei explizitem `NODE_ENV=development` ist 2FA deaktiviert; Turnstile bleibt
 erforderlich. `APP_ENV=production` schliesst die Ausnahme aus. Entwicklungs-

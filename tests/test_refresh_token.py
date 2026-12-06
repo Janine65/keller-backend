@@ -13,7 +13,8 @@ from app.security import create_token
 
 class FakeSession:
     def __init__(self):
-        self.user = User(id=1, login="alice", password="hash", name="Alice", email="alice@example.test")
+        self.user = User(id=1, login="alice", password="hash", name="Alice", email="alice@example.test",
+                         is_active=True, token_version=0)
 
     def get(self, model, user_id):
         return self.user if model is User and user_id == self.user.id else None

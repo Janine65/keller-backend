@@ -35,6 +35,15 @@ NODE_ENV=development python -m unittest discover -s tests -v
 Die Refresh-Tests verwenden Entwicklungstokens; die MFA-Tests setzen ihren
 Produktionsmodus selbst und prüfen weiterhin die verpflichtende Zwei-Faktor-Anmeldung.
 
+## Benutzer deaktivieren
+
+Vor dem Rollout einmalig `scripts/0002-user-status.sql` auf der Keller-Datenbank
+ausführen, danach Backend und Frontend aktualisieren. Bestehende Benutzer sind
+zunächst aktiv. Deaktivierte Benutzer und ihre Daten bleiben erhalten, können
+aber nicht angemeldet werden. Ihre bestehenden Sitzungen und begonnenen
+Anmeldungen werden ungültig und bleiben auch nach einer Wiederaktivierung
+ungültig. Der angemeldete Benutzer kann sich nicht selbst deaktivieren.
+
 ## Anmeldung mit Zwei-Faktor-Authentifizierung
 
 Vor dem Rollout einmalig `scripts/0001-auth-mfa.sql` mit `psql` auf der

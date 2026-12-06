@@ -12,6 +12,11 @@ class CreateUserDto(BaseModel):
     name: str = Field(min_length=1)
 
 
+class UserStatusDto(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    is_active: bool = Field(strict=True)
+
+
 class AuthenticateUserDto(BaseModel):
     login: str = Field(min_length=1)
     password: str = Field(min_length=8, max_length=32)

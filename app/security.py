@@ -26,9 +26,10 @@ def verify_password(password: str, hashed: str) -> bool:
         return False
 
 
-def create_token(user_id: int) -> str:
+def create_token(user_id: int, token_version: int = 0) -> str:
     payload = {
         "id": user_id,
+        "token_version": token_version,
         "exp": datetime.now(timezone.utc) + timedelta(seconds=JWT_EXPIRES_IN),
         **({"development_login": True} if is_development() else {"mfa": True}),
     }
@@ -61,7 +62,7 @@ def get_current_user(request: Request, db: Session = Depends(get_db)) -> User:
     if payload.get("mfa") is not True and not development_token:
         raise HTTPException(status_code=401, detail="Two-factor authentication required")
     user = db.get(User, payload.get("id"))
-    if not user:
+    if not user or not user.is_active or payload.get("token_version", 0) != user.token_version:
         raise HTTPException(status_code=401, detail="Wrong authentication token")
     if not development_token:
         state = db.get(AuthMfa, user.id)

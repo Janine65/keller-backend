@@ -41,7 +41,7 @@ def _wrong_code(state: AuthMfa, db: Session, now: datetime) -> None:
 
 
 def _login_result(user: User, response: Response, backup_codes: list[str] | None = None):
-    cookie = create_cookie(create_token(user.id))
+    cookie = create_cookie(create_token(user.id, user.token_version))
     response.headers["Set-Cookie"] = cookie
     data = to_dict(user)
     if data is not None:
@@ -78,7 +78,7 @@ def log_in(user_data: AuthenticateUserDto, response: Response, db: Session = Dep
     response.headers["Cache-Control"] = "no-store"
     turnstile.verify(user_data.turnstile_token)
     user = db.scalar(select(User).where(User.login == user_data.login.lower()).with_for_update())
-    if not user or not verify_password(user_data.password, user.password):
+    if not user or not user.is_active or not verify_password(user_data.password, user.password):
         raise HTTPException(status_code=401, detail="Login oder Passwort ist falsch.")
     if is_development():
         return _login_result(user, response)
@@ -120,7 +120,7 @@ def verify_mfa(body: MfaCodeDto, response: Response, db: Session = Depends(get_d
     state = db.get(AuthMfa, user_id)
     now = datetime.now(timezone.utc)
     if (
-        user is None or state is None or state.challenge_hash != challenge_hash
+        user is None or not user.is_active or state is None or state.challenge_hash != challenge_hash
         or state.challenge_expires is None or _utc(state.challenge_expires) <= now
         or state.challenge_context != _context(user)
     ):
@@ -166,7 +166,7 @@ def verify_mfa(body: MfaCodeDto, response: Response, db: Session = Depends(get_d
 
 @router.post("/refreshToken")
 def refresh_token(response: Response, user: User = Depends(get_current_user)):
-    cookie = create_cookie(create_token(user.id))
+    cookie = create_cookie(create_token(user.id, user.token_version))
     response.headers["Set-Cookie"] = cookie
     return {"data": to_dict(user), "cookie": cookie, "message": "refresh"}
 

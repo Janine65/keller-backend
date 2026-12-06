@@ -19,6 +19,16 @@ uvicorn app.main:app --port 3000 --reload
 
 Swagger-UI: http://localhost:3000/api-docs
 
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m unittest discover -s tests -v
+```
+
+Die Token-Erneuerung unter `/refreshToken` benötigt ein gültiges Token des
+angemeldeten Benutzers; eine Benutzer-ID allein reicht nicht aus.
+
 ## Umgebungsvariablen
 
 | Variable | Beschreibung | Default |

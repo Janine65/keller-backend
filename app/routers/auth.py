@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import User
-from app.schemas import AuthenticateUserDto, CreateUserDto, RefreshTokenDto
+from app.schemas import AuthenticateUserDto, CreateUserDto
 from app.security import create_cookie, create_token, get_current_user, hash_password, verify_password
 from app.serializers import to_dict
 
@@ -43,11 +43,7 @@ def log_in(user_data: AuthenticateUserDto, response: Response, db: Session = Dep
 
 
 @router.post("/refreshToken")
-def refresh_token(user_data: RefreshTokenDto, response: Response, db: Session = Depends(get_db)):
-    user = db.get(User, user_data.id)
-    if not user:
-        raise HTTPException(status_code=409, detail="user doesn't exist")
-
+def refresh_token(response: Response, user: User = Depends(get_current_user)):
     cookie = create_cookie(create_token(user.id))
     response.headers["Set-Cookie"] = cookie
     return {"data": to_dict(user), "cookie": cookie, "message": "refresh"}

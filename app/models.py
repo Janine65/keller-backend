@@ -1,6 +1,6 @@
 from datetime import datetime, date
 
-from sqlalchemy import BigInteger, Boolean, Date, DateTime, ForeignKey, Integer, Numeric, Text, String, func
+from sqlalchemy import JSON, BigInteger, Boolean, Date, DateTime, ForeignKey, Integer, Numeric, Text, String, func
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -26,6 +26,24 @@ class User(Base, TimestampMixin):
     name: Mapped[str] = mapped_column(Text, nullable=False)
     email: Mapped[str] = mapped_column(Text, nullable=False)
     userid: Mapped[int | None] = mapped_column(Integer, ForeignKey("users.id"), nullable=True)
+
+
+class AuthMfa(Base):
+    __tablename__ = "auth_mfa"
+
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    secret: Mapped[str | None] = mapped_column(Text, nullable=True)
+    backup_hashes: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    last_step: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    challenge_hash: Mapped[str | None] = mapped_column(String(64), nullable=True, unique=True)
+    challenge_expires: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    challenge_context: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    challenge_stage: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    email_code_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    last_email_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    pending_secret: Mapped[str | None] = mapped_column(Text, nullable=True)
+    failed_attempts: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class Placetype(Base, TimestampMixin):

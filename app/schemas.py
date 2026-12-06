@@ -15,6 +15,12 @@ class CreateUserDto(BaseModel):
 class AuthenticateUserDto(BaseModel):
     login: str = Field(min_length=1)
     password: str = Field(min_length=8, max_length=32)
+    turnstile_token: str = Field(min_length=1, max_length=2048)
+
+
+class MfaCodeDto(BaseModel):
+    challenge: str = Field(min_length=43, max_length=43, pattern=r"^[A-Za-z0-9_-]+$")
+    code: str = Field(min_length=1, max_length=64)
 
 
 class RefreshTokenDto(BaseModel):

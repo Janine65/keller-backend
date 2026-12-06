@@ -9,7 +9,7 @@ load_dotenv()
 APP_INFO = {
     "name": "keller-backend",
     "displayName": "Keller Organisator - Backend",
-    "version": "2.0.5",
+    "version": "2.0.6",
     "description": "Python + FastAPI + SQLAlchemy + Postgres API Server",
     "author": {"name": "Janine Franken", "email": "janine@olconet.com"},
     "license": "ISC",
@@ -22,7 +22,12 @@ class Settings:
     def __init__(self) -> None:
         self.node_env = os.getenv("NODE_ENV", "development")
         self.port = int(os.getenv("PORT", "3000"))
-        self.secret_key = os.getenv("SECRET_KEY", "Keller Organisator")
+        self.secret_key = os.getenv("SECRET_KEY", "")
+        production = self.node_env == "production" or os.getenv("APP_ENV") == "production"
+        if production and len(self.secret_key.encode()) < 32:
+            raise RuntimeError("SECRET_KEY must be at least 32 bytes in production")
+        if not self.secret_key:
+            self.secret_key = "Keller Organisator"
         # kommasepariert; capacitor://localhost für die native iPhone-App
         self.origins = [
             o.strip()

@@ -6,4 +6,7 @@ pydantic[email]>=2.7
 pydantic-settings>=2.3
 bcrypt>=4.1
 PyJWT>=2.8
+pyotp>=2.9,<3
+cryptography>=42
+httpx>=0.27
 python-dotenv>=1.0
